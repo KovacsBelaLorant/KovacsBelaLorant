@@ -1,16 +1,16 @@
-## Hi there 👋
+# Kovács Béla Lóránt
 
-<!--
-**KovacsBelaLorant/KovacsBelaLorant** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Library director · information systems · AI-assisted tools
 
-Here are some ideas to get you started:
+I work at the intersection of libraries, culture and technology, with a focus on practical information systems and digital products.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Current project
+
+- **Munkiusz** — workforce planning and management software for cultural and library institutions.
+
+## Interests
+
+- AI-assisted decision support
+- Library and cultural technology
+- Information systems
+- Practical software tools
