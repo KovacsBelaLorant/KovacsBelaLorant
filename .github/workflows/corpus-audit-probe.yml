@@ -1,4 +1,4 @@
-name: Temporary corpus source probe
+name: Temporary three-corpus acquisition and audit
 
 on:
   push:
@@ -9,19 +9,76 @@ permissions:
   contents: read
 
 jobs:
-  probe:
+  synergy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Probe MultiEURLEX archive structure
-        run: python temp_corpus_audit/probe_multieurlex.py | tee multieurlex_probe.log
-      - name: Upload probe log
+      - name: Acquire and audit SYNERGY v1
+        env:
+          PYTHONPATH: temp_corpus_audit
+        run: python temp_corpus_audit/process_synergy.py out/synergy | tee synergy_run.log
+      - name: Include execution log
+        if: always()
+        run: mkdir -p out/synergy && cp synergy_run.log out/synergy/ 2>/dev/null || true
+      - name: Upload SYNERGY results
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: multieurlex-probe-log
-          path: multieurlex_probe.log
+          name: corpus-audit-synergy
+          path: out/synergy
           retention-days: 3
+          if-no-files-found: warn
+
+  dnb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install streaming JSON parser
+        run: python -m pip install --disable-pip-version-check ijson
+      - name: Acquire and audit DNB
+        env:
+          PYTHONPATH: temp_corpus_audit
+        run: python temp_corpus_audit/process_dnb.py out/dnb | tee dnb_run.log
+      - name: Include execution log
+        if: always()
+        run: mkdir -p out/dnb && cp dnb_run.log out/dnb/ 2>/dev/null || true
+      - name: Upload DNB results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: corpus-audit-dnb
+          path: out/dnb
+          retention-days: 3
+          if-no-files-found: warn
+
+  multieurlex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Acquire and audit MultiEURLEX Hungarian subset
+        env:
+          PYTHONPATH: temp_corpus_audit
+        run: python temp_corpus_audit/process_multieurlex.py out/multieurlex | tee multieurlex_run.log
+      - name: Include execution log
+        if: always()
+        run: mkdir -p out/multieurlex && cp multieurlex_run.log out/multieurlex/ 2>/dev/null || true
+      - name: Upload MultiEURLEX results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: corpus-audit-multieurlex
+          path: out/multieurlex
+          retention-days: 3
+          if-no-files-found: warn
