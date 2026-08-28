@@ -11,17 +11,19 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Probe source endpoints and formats
-        run: python temp_corpus_audit/probe_sources.py | tee corpus_probe.log
+      - name: Install streaming parser
+        run: python -m pip install --disable-pip-version-check ijson
+      - name: Probe DNB graph and provenance structure
+        run: python temp_corpus_audit/probe_dnb_structure.py | tee dnb_structure_probe.log
       - name: Upload probe log
         uses: actions/upload-artifact@v4
         with:
-          name: corpus-probe-log
-          path: corpus_probe.log
+          name: dnb-structure-probe-log
+          path: dnb_structure_probe.log
           retention-days: 3
