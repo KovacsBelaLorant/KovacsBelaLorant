@@ -1,0 +1,27 @@
+name: Temporary corpus source probe
+
+on:
+  push:
+    branches:
+      - corpus-audit-20260828
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Probe source endpoints and formats
+        run: python temp_corpus_audit/probe_sources.py | tee corpus_probe.log
+      - name: Upload probe log
+        uses: actions/upload-artifact@v4
+        with:
+          name: corpus-probe-log
+          path: corpus_probe.log
+          retention-days: 3
