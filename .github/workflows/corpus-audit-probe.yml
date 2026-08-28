@@ -11,7 +11,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,11 +19,11 @@ jobs:
           python-version: '3.11'
       - name: Install streaming parser
         run: python -m pip install --disable-pip-version-check ijson
-      - name: Probe DNB graph and provenance structure
-        run: python temp_corpus_audit/probe_dnb_structure.py | tee dnb_structure_probe.log
+      - name: Find automated provenance markers
+        run: python temp_corpus_audit/probe_dnb_machine.py | tee dnb_machine_probe.log
       - name: Upload probe log
         uses: actions/upload-artifact@v4
         with:
-          name: dnb-structure-probe-log
-          path: dnb_structure_probe.log
+          name: dnb-machine-probe-log
+          path: dnb_machine_probe.log
           retention-days: 3
